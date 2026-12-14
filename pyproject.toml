@@ -1,0 +1,60 @@
+[project]
+name = "shamcash"
+version = "1.0.0"
+description = "A Flet wallet demo for sending, receiving, and tracking money in Arabic."
+requires-python = ">=3.10"
+authors = [
+    { name = "hussein-ahmed-alfaris", email = "huseyinelfaris26@gmail.com" }
+]
+dependencies = [
+    "flet"
+]
+
+[dependency-groups]
+dev = [
+    "flet-cli",
+    "flet-desktop",
+    "flet-web"
+]
+
+[tool.flet.metadata]
+title = "ShamCash"
+
+[tool.flet.gallery]
+categories = ["Getting Started"]
+
+[tool.flet.android]
+dependencies = [
+    "httpx",
+    "pillow",
+    "pyzbar",
+    "qrcode",
+]
+permissions = ["camera", "biometric"]
+icon_background = "#FFFFFF"
+bundle_id = "com.husein.shamcash"
+
+[tool.flet.android.splash]
+icon_background = "#1C1F2E"
+color = "#1C1F2E"
+
+[tool.flet.android.boot_screen.flet]
+bgcolor_light = "#161925"
+theme_mode = "light"
+bgcolor_dark = "#1C1F2E"
+startup_message = "app"
+fade_out_duration = 300
+
+[tool.flet.android.permission]
+"android.permission.INTERNET" = true
+"android.permission.POST_NOTIFICATIONS" = true
+
+[tool.flet]
+org = "dev.flet"
+company = "hussein-ahmed-alfaris"
+copyright = "Copyright (C) 2026 by hussein-ahmed-alfaris"
+product = "ShamCash"
+permissions = ["camera", "biometric"]
+
+[tool.flet.app]
+path = "src"
