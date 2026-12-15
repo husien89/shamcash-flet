@@ -3,9 +3,7 @@ import flet as ft
 from components.transaction import build_transaction_card
 from theme import BG, BLUE, BLUE_LIGHT, CARD, GREEN, LINE, MUTED, RED, SURFACE, TEAL, TEXT, WHITE
 
-
-DEMO_USD_RATE = 15000
-
+DEMO_USD_RATE = 144444.444444
 
 def _service(icon, label, on_click):
     return ft.Container(
@@ -30,10 +28,8 @@ def _service(icon, label, on_click):
         ),
     )
 
-
 def build_dashboard(balance, transactions, go_send, go_receive, go_activity, go_services, go_account, go_notifications, open_transaction):
     balance_text = ft.Text("", size=33, weight=ft.FontWeight.BOLD, color=TEXT)
-    currency_note = ft.Text("سعر توضيحي للعرض فقط", size=10, color=MUTED)
     hidden = {"value": False}
     currency = {"value": "SYP"}
     visibility = ft.IconButton(icon=ft.Icons.VISIBILITY_OFF, icon_color=MUTED, icon_size=20, on_click=lambda e: toggle_balance())
@@ -44,9 +40,9 @@ def build_dashboard(balance, transactions, go_send, go_receive, go_activity, go_
         if hidden["value"]:
             balance_text.value = "••••••••"
         elif currency["value"] == "SYP":
-            balance_text.value = f"{balance:,.0f} ل.س"
+            balance_text.value = f"{balance:,.4f} SYP"
         else:
-            balance_text.value = f"{balance / DEMO_USD_RATE:,.2f} USD"
+            balance_text.value = f"{balance / DEMO_USD_RATE:,.6f} USD"
         syp_chip.bgcolor = BLUE if currency["value"] == "SYP" else None
         usd_chip.bgcolor = BLUE if currency["value"] == "USD" else None
         syp_chip.content.color = WHITE if currency["value"] == "SYP" else MUTED
@@ -67,8 +63,6 @@ def build_dashboard(balance, transactions, go_send, go_receive, go_activity, go_
         balance_text.update()
         syp_chip.update()
         usd_chip.update()
-        currency_note.value = "تحويل توضيحي 1 USD = 15,000 ل.س · ليس سعراً حقيقياً" if value == "USD" else "الرصيد التوضيحي للمحفظة"
-        currency_note.update()
 
     syp_chip.on_click = lambda e: select_currency("SYP")
     usd_chip.on_click = lambda e: select_currency("USD")
@@ -152,7 +146,6 @@ def build_dashboard(balance, transactions, go_send, go_receive, go_activity, go_
                                         ],
                                     ),
                                     balance_text,
-                                    currency_note,
                                     ft.Row(
                                         spacing=12,
                                         controls=[
