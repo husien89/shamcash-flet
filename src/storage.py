@@ -2,10 +2,8 @@ import json
 
 from data import SEED_BALANCE, SEED_TRANSACTIONS
 
-
-BALANCE_KEY = "shamcash.demo.balance"
-TRANSACTIONS_KEY = "shamcash.demo.transactions"
-
+BALANCE_KEY = "shamcash.demo.balance.v2"
+TRANSACTIONS_KEY = "shamcash.demo.transactions.v2"
 
 async def load_wallet(preferences):
     saved_balance = await preferences.get(BALANCE_KEY)
@@ -27,7 +25,6 @@ async def load_wallet(preferences):
         transactions = [item.copy() for item in SEED_TRANSACTIONS]
 
     return balance, transactions
-
 
 async def save_wallet(preferences, balance, transactions):
     await preferences.set(BALANCE_KEY, float(balance))
