@@ -1,4 +1,6 @@
-SEED_BALANCE = 1250000.0
+SEED_BALANCE = 65000000.0
+SEED_BALANCE_USD = 450.000000
+SEED_BALANCE_SYP = 65000000.0
 
 SEED_TRANSACTIONS = [
     {
@@ -7,7 +9,7 @@ SEED_TRANSACTIONS = [
         "subtitle": "2026/11/17 - 20:15:23",
         "amount": 21.0,
         "direction": "out",
-        "currency": "ل.س",
+        "currency": "SYP",
         "sender": "حسين أحمد الفارس",
         "sender_account": "************2846",
         "recipient": "جودت خليفه الوالي",
